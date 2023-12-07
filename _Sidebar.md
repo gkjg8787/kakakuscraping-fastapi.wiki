@@ -1,3 +1,3 @@
 ### メニュー
-- [Home](./)
-- [操作方法](./HowToOperate/)
+- [Home](../)
+- [操作方法](HowToOperate/)
