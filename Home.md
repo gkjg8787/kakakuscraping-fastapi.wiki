@@ -6,4 +6,4 @@
 - チュートリアルについては[README.md](../#readme)を参照してください。
 
 ### 項目
-- [操作方法](HowToOperate/)
+- [操作方法](HowToOperate)
