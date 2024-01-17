@@ -15,7 +15,7 @@
 [TOP](#データベース)
 #### postgresqlへの変更方法
 - データベース設定については[データベースの設定](Settings#データベース設定)を参照し変更してください。
-- コンテナをまだ未作成ならpostgresqlに必要なpythonライブラリを[requirements.txt](../blob/main/kakaku/requirements.txt)に追加してください。
+- コンテナをまだ未作成ならpostgresqlに必要なpythonライブラリを[requirements.txt](../blob/main/requirements.txt)に追加してください。
 <br>コンテナを作成済みならコンテナに入りライブラリのインストールが必要です。
 - postgresql側を用意したらテーブルを作成する必要があります。コンテナに入り
 `python3 db_util.py create`
