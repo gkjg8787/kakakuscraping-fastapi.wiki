@@ -1,6 +1,59 @@
 # 設定ファイル
 - 設定ファイルは[settings.py](../blob/main/kakaku/settings.py)にあります。設定を変更するにはイメージを作る前に編集するかコンテナ上で編集し、コンテナを再起動してください。
 
+## データベース設定
+- データベースの設定をできます。
+- 設定は `オプション名 : { 設定種別 : 値 }` の形式で設定します。
+- データベースは`default`と`old_db`の２つ使用しています。
+- sqliteとpostgresqlでは設定項目に違いがあります。
+- 値は全てダブルクォーテーションで囲む必要があります。
+
+| 設定名 | 説明 | sqlite | postgresql |
+| ---- | ---- | ---- | ---- |
+| drivername| 使用するドライバ名 | sqlite | postgresql+psycopg2 |
+| database | データベースの名前 | ファイルパス | データベース名 |
+| username | アクセスするユーザ名 | 不要 | ユーザ名 |
+| password | アクセスするユーザのパスワード |不要 | パスワード |
+| host | アクセスするホスト名 |不要 | ホスト名 |
+| port | アクセスするポート番号 |不要 | ポート番号 |
+
+- sqliteの例
+```
+DATABASES = {
+    "default":{
+        "drivername":"sqlite",
+        "database":f"{BASE_DIR}/db/iteminfo.sqlite",
+    },
+    "old_db":{
+        "drivername":"sqlite",
+        "database":f"{BASE_DIR}/db/iteminfo_old.sqlite",
+    },
+    "is_echo":False
+}
+```
+- postgresqlの例
+```
+DATABASES = {
+    "default":{
+        "drivername":"postgresql+psycopg2",
+        "username":"dbuser",
+        "password":"posgre123",
+        "host":"postgres",
+        "database":"appdb",
+        "port":"5432",
+    },
+    "old_db":{
+        "drivername":"postgresql+psycopg2",
+        "username":"dbuser",
+        "password":"posgre123",
+        "host":"postgres",
+        "database":"olddb",
+        "port":"5432",
+    },
+    "is_echo":False
+```
+
+[TOP](#設定ファイル)
 ## アイテム価格計算の最大選択数
 - 数値を変更すると最大選択数が変更されます。
 
@@ -28,7 +81,7 @@
 [TOP](#設定ファイル)
 ### 検索オプション
 - 外部サイトの検索オプションの既定値を設定できます。
-- 設定は`オプション名 : { 設定種別 : 値 }`の形式で設定します。
+- 設定は `オプション名 : { 設定種別 : 値 }` の形式で設定します。
 ```
 SEARCHOPTIONS_DEFAULT = {
     "ZAIKO":{ "INIT":"OFF" },
@@ -100,5 +153,13 @@ SEARCHOPTIONS_DEFAULT = {
 | 設定名 | 説明 | 値 | 例 |
 | ---- | ---- | ---- | ---- | 
 | DEFAULT_SHIPPING_PREFECTURE | 既定の送付先 | 都道府県名 | 青森県 |
+
+[TOP](#設定ファイル)
+## サーバログの保持数
+- サーバログの最大保持数を設定できます。
+
+| 設定名 | 説明 | 値 | 例 |
+| ---- | ---- | ---- | ---- | 
+| SYSTEM_STATUS_LOG_MAX | サーバログの最大保持数 | 整数(1〜) | 50
 
 [TOP](#設定ファイル)
