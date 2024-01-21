@@ -1,4 +1,5 @@
 ## docker-composeメモ
+- docker-composeを使い、本体 + nginx + postgresのコンテナを作る際のメモ。
 - 以下を起動して`http://127.0.0.1/kakaku`へアクセスする。
 
 ### kakakuscraping-fastapi + nginx + postgresql
@@ -50,6 +51,15 @@ services:
 ```
 
 [TOP](#docker-composeメモ)
+- Dockerfile
+  - 最後のコマンド部分を変更する。また、初回時にpostgresの立ち上がりが遅くデータベースの作成に失敗する場合は`python3 db_util.py create`を削除してコンテナを作成後、手動でコマンド打つようにする。
+```
+中略
+:
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--root-path=/kakaku", "--proxy-headers"]
+```
+
+[TOP](#docker-composeメモ)
 - nginx.conf
 ```
 server {
@@ -60,7 +70,6 @@ server {
         proxy_set_header Host $http_host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-        #proxy_set_header X-Script-Name /kakaku;
         proxy_pass http://fastapi:8000/;
     }
 }
@@ -68,9 +77,11 @@ server {
 
 [TOP](#docker-composeメモ)
 - 01.sql
+  - テストが必要な場合は testdb, testolddbも作成する。
 ```
 CREATE DATABASE appdb;
 CREATE DATABASE olddb;
 ```
+
 
 [TOP](#docker-composeメモ)
