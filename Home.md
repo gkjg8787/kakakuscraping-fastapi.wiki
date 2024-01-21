@@ -9,6 +9,6 @@
 - [操作の流れ](OperationFlow)
 - [操作方法](HowToOperate)
 - [対応するサイト](URL)
-- [対応するデータベース](DATABASE)
+- [対応するデータベース](Database)
 - [設定ファイル](Settings)
 - [ツール](Tool)
