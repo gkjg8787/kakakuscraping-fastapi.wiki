@@ -52,12 +52,31 @@ services:
 
 [TOP](#docker-composeメモ)
 - Dockerfile
-  - 最後のコマンド部分を変更する。また、初回時にpostgresの立ち上がりが遅くデータベースの作成に失敗する場合は`python3 db_util.py create`を削除してコンテナを作成後、手動でコマンド打つようにする。
+  - postgresの場合はインストールにlibpq-devを追加する。
+  - 最後のコマンド部分を変更する。また、初回時にpostgresを作成する場合は`python3 db_util.py create`を削除してコンテナを作成後、手動でコマンド打つようにする。
 ```
+:
+RUN apt-get install -y \
+    python3-pip sqlite3 python3-venv procps libpq-dev
+:
 中略
 :
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--root-path=/kakaku", "--proxy-headers"]
 ```
+[TOP](#docker-composeメモ)
+- requirements.txt
+  - postgresの場合はpsycopg2を追加する。
+```
+:
+中略
+:
+psycopg2
+```
+
+[TOP](#docker-composeメモ)
+- kakaku/
+  - [kakaku](../blob/main/kakaku)のsettings.pyをpostgres用に変更する。
+<br>変更方法は[データベース設定](Settings#データベース設定)を参照
 
 [TOP](#docker-composeメモ)
 - nginx.conf
