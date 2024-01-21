@@ -10,3 +10,4 @@
 - [操作方法](HowToOperate)
 - [設定ファイル](Settings)
 - [ツール](Tool)
+- [対応するサイトについて](URL)
