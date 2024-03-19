@@ -60,6 +60,7 @@ DATABASES = {
         "port":"5432",
     },
     "is_echo":False
+}
 ```
 
 [TOP](#設定ファイル)
