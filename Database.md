@@ -14,7 +14,7 @@
 [TOP](#データベース)
 ### 対応するデータベースの変更方法
 - 既定はsqliteです。postgresqlへ変更したい場合は[postgresqlへの変更方法](#postgresqlへの変更方法)を参照
-- postgresqlからsqliteへ変更する場合は[sqliteへの変更方法](sqliteへの変更方法)を参照
+- postgresqlからsqliteへ変更する場合は[sqliteへの変更方法](#sqliteへの変更方法)を参照
 
 [TOP](#データベース)
 #### postgresqlへの変更方法
