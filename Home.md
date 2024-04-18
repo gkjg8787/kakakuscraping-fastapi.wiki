@@ -15,5 +15,6 @@
 - [対応するデータベース](Database)
 - [設定ファイル](Settings)
 - [ツール](Tool)
+- [備考](Notes)
 
 [TOP](#Wiki)
