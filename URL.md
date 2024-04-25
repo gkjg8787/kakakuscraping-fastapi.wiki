@@ -29,6 +29,7 @@
 
 [TOP](#URL)
 ### 対応するサイトの更新履歴
+- 2024/04/25 userAgentの更新(develop版)
 - 2023/10/11 駿河屋の一部のURLの変更
   - URL階層：`product-other`から`product/other`へ変更
 - 2023/9/19 ブックオフのURLの変更
