@@ -6,7 +6,7 @@
 - ディレクトリ構造
 ```
 .
-├ docker-compose.yml
+├ compose.yaml
 ├ kakakuscraping/ 
   ├  Dockerfile
   ├  kakaku/
@@ -18,10 +18,8 @@
 ```
 
 [TOP](#docker-composeメモ)
-- docker-compose.yml
+- compose.yaml
 ```
-version: '3'
-
 services:
     nginx:
         image: nginx:latest
