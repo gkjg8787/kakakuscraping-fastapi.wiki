@@ -37,7 +37,7 @@
 | client | バックサーバへの要求ログ ||
 | db_organize | データベース整理のログ ||
 | dlproc | URLダウンロードの振り分けのログ ||
-| dlproc00～3 | domain毎のダウンロードプロセスのログ ||
+| dlproc00～03 | domain毎のダウンロードプロセスのログ ||
 | htmlparse | パーサプロセスのログ ||
 | itemcomb | アイテムの価格計算のログ ||
 | scrapingmanage | バックサーバのメインプロセスのログ ||
