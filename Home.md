@@ -16,5 +16,6 @@
 - [設定ファイル](Settings)
 - [ツール](Tool)
 - [備考](Notes)
+- [外部機能](ExternalFunction)
 
 [TOP](#Wiki)
