@@ -125,7 +125,6 @@ SEARCHOPTIONS_DEFAULT = {
         "駿河屋":"OFF",
         "ブックオフ":"OFF",
         "ネットオフ":"OFF",
-        "ゲオ":"OFF",
     },
 }
 ```
