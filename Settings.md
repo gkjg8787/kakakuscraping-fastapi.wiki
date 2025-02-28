@@ -10,6 +10,7 @@
 - [サーバログの保持数](#サーバログの保持数)
 - [バックサーバの自動起動](#バックサーバの自動起動)
 - [店舗情報取得後の自動コピー](#店舗情報取得後の自動コピー)
+- [価格予測の設定](#価格予測の設定)
 
 ## データベース設定
 - データベースの設定をできます。
@@ -231,5 +232,27 @@ AUTO_COPY_OF_ONLINE_STORE_INFO_TO_LOCAL = {"auto": False, "type": "overwrite"}
 | ---- | ---- | ---- | ---- | 
 | auto | 店舗情報取得後の自動コピーをするかどうか | True or False | False
 | type | コピーの仕方を決める。上書き or 空白を埋めるのどちらか | overwrite or fill_blank | overwrite
+
+[TOP](#設定ファイル)
+## 価格予測の設定
+- アイテム詳細のグラフ表示からできる価格予測の表示、動作の設定をすることができます。
+- 設定は `{ 設定種別 : 値 }` の形式で設定します。
+
+```
+PREDICTION = {
+    "view": True,
+    "everytime": False,
+    "forecast_length": 14,
+    "show_accuracy": False,
+    "learning_timeout": 10,
+}
+```
+| 設定名 | 説明 | 値 | 例 |
+| ---- | ---- | ---- | ---- | 
+| view | グラフ表示の際に予測機能を表示するかどうか。Falseだと予測機能の表示をしない＆予測自体動かなくなります。 | True or False | True
+| everytime| グラフ表示を開いた際に予測機能が動くかどうか。Trueだと開いた際に予測で計算をするため重くなる。 | True or False | False
+| forecast_length | 予測する日数の初期値 | 整数(1〜) | 14
+| show_accuracy| 予測した結果のr2_scoreで1に近いほどあてはまりの良い。実測値（ログ）のある範囲を予測した場合のみ表示される。 | True or False | False
+|learning_timeout| 機械学習のタイムアウト時間。設定した秒数よりも時間がかかった場合は予測を行わない。|整数(1〜)| 10
 
 [TOP](#設定ファイル)
