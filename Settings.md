@@ -271,7 +271,7 @@ ITEM_PARSE_OPTIONS = {
 ```
 | 設定名 | 説明 | 値 | 例 |
 | ---- | ---- | ---- | ---- | 
-| get_other_items_in_detail_page| 駿河屋のdetailページにおいて他のコンディションの価格がある場合、他の価格の情報を取得する設定。Trueで取得。Falseで取得しない（ページのメインの価格のみ）。 | True or False | False |
+| get_other_items_in_detail_page| 駿河屋のdetailページにおいて他のコンディションの価格がある場合、他のコンディションの価格を取得する設定。Trueで取得。Falseで取得しない（ページのメインの価格のみは取得する）。 | True or False | False |
 | excluded_condition_keywords| 設定した文字が対象のコンディションに含まれる場合、価格を取得しない。list形式で記述。駿河屋のdetail, otherの両方で適用。 | リスト | ["難", "欠", "ランクB", "不備"]|
 
 
