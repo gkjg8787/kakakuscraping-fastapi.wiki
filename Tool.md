@@ -3,6 +3,7 @@
 - [データベース作成](#データベース作成)
 - [登録URL変更](#登録URL変更)
 - [登録URL削除](#登録URL削除)
+- [ネットオフURL修正](#ネットオフURL修正)
 - [サンプルデータ作成](#サンプルデータ作成)
 
 ### データベース作成
@@ -26,6 +27,14 @@
 | 種別 | ツール名 | 説明 | コマンド引数 | コマンド例 |
 | ---- | ---- | ----    | ----        | ----      |
 | python | tool/db_url_delete.py | 対象のURLに関連するデータを削除する | \[url\] | `python3 tool/db_url_delete.py "https://www.suruga-ya.jp/product/detail/xxxx"`|
+
+[TOP](#ツール)
+### ネットオフURL修正
+- 登録済みのネットオフURLの中で末尾スラッシュ'/'がないものに'/'を追加します。
+
+| 種別 | ツール名 | 説明 | コマンド引数 | コマンド例 |
+| ---- | ---- | ----    | ----        | ----      |
+| python | tool/add_slash_to_netoff_url.py | ネットオフURLの末尾スラッシュなしをスラッシュありに変更 |  | `python3 tool/add_slash_to_netoff_url.py`|
 
 [TOP](#ツール)
 ### サンプルデータ作成
