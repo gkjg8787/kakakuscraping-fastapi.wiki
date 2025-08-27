@@ -290,11 +290,14 @@ ALLOW_UNSUPPORTED_LINKS_IN_HTML = False
 - 設定は `{ 設定種別 : 値 }` の形式で設定します。
 
 ```
-API_OPTIONS = {"enable": False}
+API_OPTIONS = {
+    "enable": False,
+    "excluded_condition_keywords": [],
+}
 ```
 | 設定名 | 説明 | 値 | 例 |
 | ---- | ---- | ---- | ---- | 
 | enable | APIを有効にする設定。Trueで有効。Falseで無効（docsからも見えない）。 | True or False | False |
-
+| excluded_condition_keywords| APIを通して取得したデータのコンディションに設定した文字が含まれる場合、価格を取得しない。list形式で記述。| リスト | ["ランクD", "状態B"]|
 
 [TOP](#設定ファイル)
