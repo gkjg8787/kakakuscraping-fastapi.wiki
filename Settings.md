@@ -14,6 +14,7 @@
 - [価格取得の設定](#価格取得の設定)
 - [HTMLの非対応URLリンクの設定](#HTMLの非対応URLリンクの設定)
 - [APIの設定](#APIの設定)
+- [操作メニューの設定](#操作メニューの設定)
 
 ## データベース設定
 - データベースの設定をできます。
@@ -293,11 +294,37 @@ ALLOW_UNSUPPORTED_LINKS_IN_HTML = False
 API_OPTIONS = {
     "enable": False,
     "excluded_condition_keywords": [],
+    "skip_zero_price": True,
 }
 ```
 | 設定名 | 説明 | 値 | 例 |
 | ---- | ---- | ---- | ---- | 
 | enable | APIを有効にする設定。Trueで有効。Falseで無効（docsからも見えない）。 | True or False | False |
 | excluded_condition_keywords| APIを通して取得したデータのコンディションに設定した文字が含まれる場合、価格を取得しない。list形式で記述。| リスト | ["ランクD", "状態B"]|
+| skip_zero_price | APIで受け取ったpriceが0だったときに反映しない設定。Trueだとprice=0の場合、更新しない。Falseだと0でも更新される。| True or False | True |
+
+[TOP](#設定ファイル)
+## 操作メニューの設定
+- アイテム一覧の操作メニューに好きなリンクボタンを追加で設定できます。
+- 設定は `{ 設定種別 : 値 }` の形式で設定します。
+
+```
+OPERATION_MENU_OPTIONS = {
+    "add_links": {
+        "enabled": False,
+        "links": [
+            {"enabled": True, "name": "search_gui", "url": "http://localhost:8110/"},
+        ],
+    }
+}
+```
+
+| 設定名 | 説明 | 値 | 例 |
+| ---- | ---- | ---- | ---- | 
+| enabled | 操作メニューへ追加するリンク全体の有効化、無効化の設定。Trueで有効。 | True or False | False |
+| links | list型の追加するリンク一覧。１ボタン毎にdict型で設定する。 | list[dict] | |
+| links.enabled | リンクの有効化。Trueで有効。 | True or False | True |
+| links.name | リンクボタンで表示される名前。 | 文字列 | "よく使うリンク" |
+| links.url | リンクするURL。 | 文字列 | "http://localhost:8110/" |
 
 [TOP](#設定ファイル)
