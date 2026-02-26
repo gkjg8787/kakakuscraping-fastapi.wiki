@@ -221,7 +221,7 @@ AUTO_COPY_OF_ONLINE_STORE_INFO_TO_LOCAL = {"auto": False, "type": "overwrite"}
 | 設定名 | 説明 | 値 | 例 |
 | ---- | ---- | ---- | ---- | 
 | auto | 店舗情報取得後の自動コピーをするかどうか | True or False | False
-| type | コピーの仕方を決める。上書き or 空白を埋めるのどちらか | overwrite or fill_blank | overwrite
+| type | コピーの仕方を決める。上書き or 空白を埋める or 更新のどれか | overwrite or fill_blank or update | overwrite
 
 [TOP](#設定ファイル)
 ## 価格予測の設定
